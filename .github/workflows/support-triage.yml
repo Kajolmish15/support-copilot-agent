@@ -12,7 +12,7 @@ jobs:
       contents: read
 
     steps:
-      - name: Checkout Code (to access docs/)
+      - name: Checkout Code (to access docs/ and root files)
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -31,13 +31,4 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
-              - name: Run Agent Script
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          REPOSITORY: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-        run: |
-          python ./support-copilot-agent/.github/scripts/triage_agent.py || python .github/scripts/triage_agent.py
+        run: python triage_agent.py
