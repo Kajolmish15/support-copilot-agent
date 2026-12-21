@@ -21,11 +21,11 @@ jobs:
           python-version: '3.10'
 
       - name: Install Dependencies
-        run: pip install PyGithub openai
+        run: pip install PyGithub
 
       - name: Run Agent Script
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Built-in free GitHub token
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
