@@ -12,7 +12,7 @@ jobs:
       contents: read
 
     steps:
-      - name: Checkout Code (to access docs/ and root files)
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -25,8 +25,7 @@ jobs:
 
       - name: Run Agent Script
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Built-in free GitHub token
           REPOSITORY: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
